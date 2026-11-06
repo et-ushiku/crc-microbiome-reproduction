@@ -79,3 +79,8 @@ Please cite the original papers when using these data:
 ## AI use
 
 AI (Claude) was used to write the analysis code and this document.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The license covers this repository's code
+only, not the third-party data it downloads.
