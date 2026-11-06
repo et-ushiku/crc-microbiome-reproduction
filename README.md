@@ -76,6 +76,13 @@ Please cite the original papers when using these data:
   microbial diagnostic signatures and a link with choline degradation. Nat Med 2019.
   https://doi.org/10.1038/s41591-019-0405-7
 
+## Contact
+
+For research questions or collaboration, please use the
+[contact form](https://docs.google.com/forms/d/e/1FAIpQLSfeIA-LyHiWelTsi6RDYBsgOEu_vGCZlO3AFYfEUyRW7xoJVA/viewform).
+It cannot be used for medical advice. Please do not send patient information or personal health
+details.
+
 ## AI use
 
 AI (Claude) was used to write the analysis code and this document.
