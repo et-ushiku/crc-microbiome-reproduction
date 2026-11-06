@@ -1,0 +1,25 @@
+[便潜血検査のみ]  感度 52.1%  特異度 95.7%
+
+[細菌 ランダムフォレスト]  AUC 0.862 ± 0.085  / 便潜血と同じ特異度(96%)での感度 62.5%
+[細菌 L1ロジスティック回帰]  AUC 0.826 ± 0.087  / 便潜血と同じ特異度(96%)での感度 52.1%
+[細菌+便潜血 RF]  AUC 0.885 ± 0.074  / 便潜血と同じ特異度での感度 75.0%
+
+※ 1コホート134人での交差検証。他の国のデータで検証するまで過大評価の可能性あり
+
+[重要な菌 上位10]  (+ がんで多い / - がんで少ない)
+  + Peptostreptococcus_stomatis
+  + Parvimonas_unclassified
+  + Fusobacterium_nucleatum
+  - Lachnospiraceae_bacterium_5_1_63FAA
+  + Parvimonas_micra
+  - Eubacterium_hallii
+  - Streptococcus_salivarius
+  + Clostridium_hathewayi
+  + Escherichia_coli
+  + Solobacterium_moorei
+
+[病期ごとのスコア中央値]
+  健常: 0.39  (n=47)
+  小さい腺腫: 0.33  (n=26)
+  大きい腺腫: 0.38  (n=13)
+  がん: 0.60  (n=48)

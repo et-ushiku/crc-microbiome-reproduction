@@ -1,0 +1,81 @@
+# Gut microbiome detection of colorectal cancer: a reproduction study
+
+Independent reanalysis of public fecal metagenomic data, checking published results on detecting
+colorectal cancer (CRC) from the gut microbiome.
+
+**This work reproduces and checks published findings. It claims no new discovery and no clinical
+use. It has not been peer reviewed, and it must not be used for diagnosis or health decisions.**
+
+日本語の概要: 公開データを使い、腸内細菌による大腸がん検出の既報結果を再現・検証した解析です。
+新しい発見や臨床利用を主張するものではなく、査読も受けていません。診断や健康上の判断には使用しないでください。
+
+## Summary of results
+
+| Analysis | Result |
+| --- | --- |
+| Single French cohort, species model | AUC 0.86 |
+| Adding fecal occult blood test (FOBT) | Sensitivity 52% to 75% at 96% specificity, one cohort |
+| Trained on one cohort, tested on another | Mean AUC 0.68 |
+| Leave-one-study-out (9 cohorts, 8 countries, 824 people) | Mean AUC 0.82 |
+| Same, after removing sampling-time confounding | Mean AUC 0.80 |
+| Stages 0-II / stages III-IV, sensitivity at 90% specificity | 66% (96/145) / 66% (118/178) |
+| Adenoma vs control | AUC 0.41-0.64, no reliable detection |
+
+Details are in [`results/`](results/).
+
+## Limitations
+
+- This reanalyses the same public data as the original papers, so it shows computational
+  reproducibility, not independent validation.
+- These are case-control cohorts, not screening populations. AUC and sensitivity cannot be
+  converted to positive predictive value, and reverse causation cannot be excluded.
+- Age, BMI, medication and diet were not adjusted for. In the German cohort, CRC status overlaps
+  completely with sampling relative to colonoscopy.
+- All 40 Japanese CRC cases are recorded as stage III/IV. The Italian and US/Canada cohorts have
+  no stage data.
+- Thresholds for sensitivity were set on each test cohort's controls.
+- Adenoma analyses are underpowered (15-47 adenomas per cohort). They do not show that adenomas
+  lack microbial changes.
+- No multiple-testing correction was applied.
+
+## Scripts
+
+| Script | Purpose |
+| --- | --- |
+| `crc_microbiome.py` | Species model and FOBT comparison on the French cohort |
+| `crc_cross_cohort.py` | Cross-cohort and leave-one-study-out validation |
+| `crc_adenoma.py` | Adenoma detection |
+| `crc_checks.py` | Stage analysis and confounding checks |
+
+Code comments and output labels are in Japanese.
+
+## Running
+
+Python 3.12 on Windows:
+
+```
+setup.bat
+run.bat crc_cross_cohort.py
+```
+
+On other systems, install `requirements.txt` and run the scripts with Python. Scripts download the
+data on first run. Data files are not included in this repository.
+
+## Data sources
+
+- Zeller et al. 2014 species profiles and FOBT results: [SegataLab/metaml](https://github.com/SegataLab/metaml)
+- Wirbel et al. 2019 mOTUs2 profiles: [zellerlab/crc_meta](https://github.com/zellerlab/crc_meta)
+
+Please cite the original papers when using these data:
+
+- Zeller G, et al. Potential of fecal microbiota for early-stage detection of colorectal cancer.
+  Mol Syst Biol 2014. https://doi.org/10.15252/msb.20145645
+- Wirbel J, et al. Meta-analysis of fecal metagenomes reveals global microbial signatures that are
+  specific for colorectal cancer. Nat Med 2019. https://doi.org/10.1038/s41591-019-0406-6
+- Thomas AM, et al. Metagenomic analysis of colorectal cancer datasets identifies cross-cohort
+  microbial diagnostic signatures and a link with choline degradation. Nat Med 2019.
+  https://doi.org/10.1038/s41591-019-0405-7
+
+## AI use
+
+AI (Claude) was used to write the analysis code and this document.
