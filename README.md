@@ -14,7 +14,7 @@ use. It has not been peer reviewed, and it must not be used for diagnosis or hea
 | Analysis | Result |
 | --- | --- |
 | Single French cohort, species model | AUC 0.86 |
-| Adding fecal occult blood test (FOBT) | Sensitivity 52% to 75% at 96% specificity, one cohort |
+| Adding fecal occult blood test (FOBT), thresholds fixed in advance, 2 cohorts | Sensitivity 44% to 63%, specificity 97% to 93% |
 | Trained on one cohort, tested on another | Mean AUC 0.68 |
 | Leave-one-study-out (9 cohorts, 8 countries, 824 people) | Mean AUC 0.82 |
 | Same, after removing sampling-time confounding | Mean AUC 0.80 |
@@ -46,6 +46,7 @@ Details are in [`results/`](results/).
 | `crc_cross_cohort.py` | Cross-cohort and leave-one-study-out validation |
 | `crc_adenoma.py` | Adenoma detection |
 | `crc_checks.py` | Stage analysis and confounding checks |
+| `crc_fobt.py` | FOBT combination recheck with thresholds fixed in advance |
 
 Code comments and output labels are in Japanese.
 
