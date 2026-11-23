@@ -23,6 +23,20 @@ use. It has not been peer reviewed, and it must not be used for diagnosis or hea
 
 Details are in [`results/`](results/).
 
+## Related reports
+
+A separate re-analysis from the same project asks whether mutations left by colibactin (the
+genotoxin of *pks*+ *E. coli*) are more likely to be presented on MHC class I. The primary result
+is null; presentation on the HLA-B\*40 group is enriched, pooled odds ratio 1.269 (95% CI
+1.141-1.410) across four colorectal cancer cohorts. It is exploratory and has no clinical
+implication.
+
+- Japanese: https://claude.ai/artifact/MM82RvEx3aEqh9AbpkYYGv
+- English: https://claude.ai/artifact/2D6dBnce1i1n1ySAkgGKGE
+
+Both documents are currently private and will not open without access. The code for that analysis
+is not in this repository.
+
 ## Limitations
 
 - This reanalyses the same public data as the original papers, so it shows computational
