@@ -1,88 +1,83 @@
-# Gut microbiome detection of colorectal cancer: a reproduction study
+# 腸内細菌による大腸がん検出: 再現研究
 
-Independent reanalysis of public fecal metagenomic data, checking published results on detecting
-colorectal cancer (CRC) from the gut microbiome.
+公開されている便のメタゲノムデータを再解析し、腸内細菌から大腸がん (CRC) を検出できるという既報の結果を
+再現・検証したものです。
 
-**This work reproduces and checks published findings. It claims no new discovery and no clinical
-use. It has not been peer reviewed, and it must not be used for diagnosis or health decisions.**
+**本研究は既報の再現と検証です。新しい発見や臨床利用を主張するものではありません。査読を受けておらず、
+診断や健康上の判断に使用してはいけません。**
 
-日本語の概要: 公開データを使い、腸内細菌による大腸がん検出の既報結果を再現・検証した解析です。
-新しい発見や臨床利用を主張するものではなく、査読も受けていません。診断や健康上の判断には使用しないでください。
-日本語版の全文: [README.ja.md](README.ja.md)
+English: [README.en.md](README.en.md)
 
-## Summary of results
+## 結果のまとめ
 
-| Analysis | Result |
+| 解析 | 結果 |
 | --- | --- |
-| Single French cohort, species model | AUC 0.86 |
-| Adding fecal occult blood test (FOBT), thresholds fixed in advance, 2 cohorts | Sensitivity 44% to 63%, specificity 97% to 93% |
-| Trained on one cohort, tested on another | Mean AUC 0.68 |
-| Leave-one-study-out (9 cohorts, 8 countries, 824 people) | Mean AUC 0.82 |
-| Same, after removing sampling-time confounding | Mean AUC 0.80 |
-| Stages 0-II / stages III-IV, sensitivity at 90% specificity | 66% (96/145) / 66% (118/178) |
-| Adenoma vs control | AUC 0.41-0.64, no reliable detection |
+| フランスの単一コホート、菌種モデル | AUC 0.86 |
+| 便潜血検査 (FOBT) を併用、閾値を事前固定、2コホート | 感度 44%〜63%、特異度 97%〜93% |
+| 1コホートで学習し別コホートで検証 | 平均 AUC 0.68 |
+| 1研究ずつ除外して検証 (9コホート・8か国・824人) | 平均 AUC 0.82 |
+| 同じ解析から採便時期の交絡を除いた場合 | 平均 AUC 0.80 |
+| ステージ0-II / ステージIII-IV、特異度90%での感度 | 66% (96/145) / 66% (118/178) |
+| 腺腫 vs 対照 | AUC 0.41〜0.64、検出できない |
 
-Details are in [`results/`](results/).
+詳細は [`results/`](results/) にあります。
 
-## Related reports
+## 関連レポート
 
-A separate re-analysis from the same project asks whether mutations left by colibactin (the
-genotoxin of *pks*+ *E. coli*) are more likely to be presented on MHC class I. The primary result
-is null; presentation on the HLA-B\*40 group is enriched, pooled odds ratio 1.269 (95% CI
-1.141-1.410) across four colorectal cancer cohorts. It is exploratory and has no clinical
-implication.
+同じプロジェクトの別解析として、コリバクチン (*pks*+ *E. coli* が作る遺伝毒素) が残した変異が
+MHC クラスI に提示されやすいかを調べたものがあります。主要な検定では差がなく、HLA-B\*40 群への提示だけが
+多くなっていました (大腸がん4コホートの統合オッズ比 1.269、95%信頼区間 1.141-1.410)。探索的な結果であり、
+臨床的な意味はまだありません。
 
-- Japanese: https://claude.ai/artifact/MM82RvEx3aEqh9AbpkYYGv
-- English: https://claude.ai/artifact/2D6dBnce1i1n1ySAkgGKGE
+- 日本語版: https://claude.ai/artifact/MM82RvEx3aEqh9AbpkYYGv
+- 英語版: https://claude.ai/artifact/2D6dBnce1i1n1ySAkgGKGE
 
-Both documents are currently private and will not open without access. The code for that analysis
-is not in this repository.
+どちらも現在は非公開で、アクセス権がないと開けません。この解析のコードはこのリポジトリには入っていません。
 
-## Limitations
+## 限界
 
-- This reanalyses the same public data as the original papers, so it shows computational
-  reproducibility, not independent validation.
-- These are case-control cohorts, not screening populations. AUC and sensitivity cannot be
-  converted to positive predictive value, and reverse causation cannot be excluded.
-- Age, BMI, medication and diet were not adjusted for. In the German cohort, CRC status overlaps
-  completely with sampling relative to colonoscopy.
-- All 40 Japanese CRC cases are recorded as stage III/IV. The Italian and US/Canada cohorts have
-  no stage data.
-- Thresholds for sensitivity were set on each test cohort's controls.
-- Adenoma analyses are underpowered (15-47 adenomas per cohort). They do not show that adenomas
-  lack microbial changes.
-- No multiple-testing correction was applied.
+- 既報と同じ公開データを再解析しているため、示せるのは計算上の再現性であり、独立した検証ではありません。
+- 症例対照コホートであって検診集団ではありません。AUC や感度から陽性的中率は計算できず、逆因果も
+  否定できません。
+- 年齢・BMI・服薬・食事は調整していません。ドイツのコホートでは、大腸がんの有無が大腸内視鏡検査との
+  前後関係と完全に重なっています。
+- 日本の大腸がん症例40例はすべてステージIII/IVと記録されています。イタリアと米国・カナダのコホートには
+  ステージの情報がありません。
+- 感度を出すための閾値は、検証側コホートの対照群で決めています。
+- 腺腫の解析は検出力が足りません (コホートあたり腺腫15〜47例)。腺腫で細菌の変化が起きないことを
+  示したものではありません。
+- 多重比較の補正は行っていません。
 
-## Scripts
+## スクリプト
 
-| Script | Purpose |
+| スクリプト | 内容 |
 | --- | --- |
-| `crc_microbiome.py` | Species model and FOBT comparison on the French cohort |
-| `crc_cross_cohort.py` | Cross-cohort and leave-one-study-out validation |
-| `crc_adenoma.py` | Adenoma detection |
-| `crc_checks.py` | Stage analysis and confounding checks |
-| `crc_fobt.py` | FOBT combination recheck with thresholds fixed in advance |
+| `crc_microbiome.py` | フランスのコホートでの菌種モデルと FOBT の比較 |
+| `crc_cross_cohort.py` | コホート間の検証と、1研究ずつ除外した検証 |
+| `crc_adenoma.py` | 腺腫の検出 |
+| `crc_checks.py` | ステージ別の解析と交絡の確認 |
+| `crc_fobt.py` | 閾値を事前固定した FOBT 併用の再確認 |
 
-Code comments and output labels are in Japanese.
+コード内のコメントと出力のラベルは日本語です。
 
-## Running
+## 実行方法
 
-Python 3.12 on Windows:
+Windows の Python 3.12:
 
 ```
 setup.bat
 run.bat crc_cross_cohort.py
 ```
 
-On other systems, install `requirements.txt` and run the scripts with Python. Scripts download the
-data on first run. Data files are not included in this repository.
+他の環境では `requirements.txt` を入れて、スクリプトを Python で実行してください。データは初回実行時に
+ダウンロードされます。データファイルはこのリポジトリには含めていません。
 
-## Data sources
+## データの出典
 
-- Zeller et al. 2014 species profiles and FOBT results: [SegataLab/metaml](https://github.com/SegataLab/metaml)
-- Wirbel et al. 2019 mOTUs2 profiles: [zellerlab/crc_meta](https://github.com/zellerlab/crc_meta)
+- Zeller et al. 2014 の菌種プロファイルと FOBT の結果: [SegataLab/metaml](https://github.com/SegataLab/metaml)
+- Wirbel et al. 2019 の mOTUs2 プロファイル: [zellerlab/crc_meta](https://github.com/zellerlab/crc_meta)
 
-Please cite the original papers when using these data:
+これらのデータを使う場合は、元の論文を引用してください。
 
 - Zeller G, et al. Potential of fecal microbiota for early-stage detection of colorectal cancer.
   Mol Syst Biol 2014. https://doi.org/10.15252/msb.20145645
@@ -92,18 +87,17 @@ Please cite the original papers when using these data:
   microbial diagnostic signatures and a link with choline degradation. Nat Med 2019.
   https://doi.org/10.1038/s41591-019-0405-7
 
-## Contact
+## 連絡先
 
-For research questions or collaboration, please use the
-[contact form](https://docs.google.com/forms/d/e/1FAIpQLSfeIA-LyHiWelTsi6RDYBsgOEu_vGCZlO3AFYfEUyRW7xoJVA/viewform).
-It cannot be used for medical advice. Please do not send patient information or personal health
-details.
+研究に関する質問や共同研究のご相談は
+[問い合わせフォーム](https://docs.google.com/forms/d/e/1FAIpQLSfeIA-LyHiWelTsi6RDYBsgOEu_vGCZlO3AFYfEUyRW7xoJVA/viewform)
+からお願いします。医療上の助言には使えません。患者情報や個人の健康情報は送らないでください。
 
-## AI use
+## AI の利用
 
-AI (Claude) was used to write the analysis code and this document.
+解析コードとこの文書の作成に AI (Claude) を使いました。
 
-## License
+## ライセンス
 
-The code is released under the [MIT License](LICENSE). The license covers this repository's code
-only, not the third-party data it downloads.
+コードは [MIT ライセンス](LICENSE) です。ライセンスの対象はこのリポジトリのコードだけで、
+ダウンロードされる第三者のデータは含みません。
