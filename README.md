@@ -8,6 +8,7 @@ use. It has not been peer reviewed, and it must not be used for diagnosis or hea
 
 日本語の概要: 公開データを使い、腸内細菌による大腸がん検出の既報結果を再現・検証した解析です。
 新しい発見や臨床利用を主張するものではなく、査読も受けていません。診断や健康上の判断には使用しないでください。
+日本語版の全文: [README.ja.md](README.ja.md)
 
 ## Summary of results
 
