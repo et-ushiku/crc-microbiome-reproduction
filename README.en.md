@@ -33,11 +33,13 @@ Overall presentability does not differ. But **the mutant residue sits at the C-t
 less often** (13.7% vs 19.6%, odds ratio 0.649), because colibactin shifts the mutant residue toward
 small and polar and away from the bulky hydrophobic residues anchors require. As a consequence,
 alleles demanding bulky hydrophobic anchors are disadvantaged, and **the worst affected is
-HLA-A\*24:02** (36.5% allele frequency in Japan, last of 35 alleles, odds ratio 0.771). The HLA-B\*40
-group alone gains, though its significance depends on which predictor is used.
+HLA-A\*24:02** (36.5% allele frequency in Japan, at or near the bottom in all three predictors, odds
+ratio 0.828 / 0.771 / 0.663). The HLA-B\*40 group alone gains, but its group-level significance is
+reached in only one of the three predictors.
 
-The main findings reproduce across two predictors with different training data (MHCflurry 2.3 and
-MixMHCpred 3.0). They are still computational predictions with no mass-spectrometry or T-cell
+The main findings reproduce across three predictors differing in both training data and algorithm
+family (MHCflurry 2.3, MixMHCpred 3.0 and BigMHC EL): the anchor-degradation odds ratio comes out as
+0.649 / 0.663 / 0.664, agreeing to two decimal places. They are still computational predictions with no mass-spectrometry or T-cell
 validation. The work is exploratory and has no clinical implication.
 
 - Japanese: https://claude.ai/artifact/MM82RvEx3aEqh9AbpkYYGv
