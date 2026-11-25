@@ -27,10 +27,18 @@ Details are in [`results/`](results/).
 ## Related reports
 
 A separate re-analysis from the same project asks whether mutations left by colibactin (the
-genotoxin of *pks*+ *E. coli*) are more likely to be presented on MHC class I. The primary result
-is null; presentation on the HLA-B\*40 group is enriched, pooled odds ratio 1.269 (95% CI
-1.141-1.410) across four colorectal cancer cohorts. It is exploratory and has no clinical
-implication.
+genotoxin of *pks*+ *E. coli*) are more likely to be presented on MHC class I.
+
+Overall presentability does not differ. But **the mutant residue sits at the C-terminal anchor far
+less often** (13.7% vs 19.6%, odds ratio 0.649), because colibactin shifts the mutant residue toward
+small and polar and away from the bulky hydrophobic residues anchors require. As a consequence,
+alleles demanding bulky hydrophobic anchors are disadvantaged, and **the worst affected is
+HLA-A\*24:02** (36.5% allele frequency in Japan, last of 35 alleles, odds ratio 0.771). The HLA-B\*40
+group alone gains, though its significance depends on which predictor is used.
+
+The main findings reproduce across two predictors with different training data (MHCflurry 2.3 and
+MixMHCpred 3.0). They are still computational predictions with no mass-spectrometry or T-cell
+validation. The work is exploratory and has no clinical implication.
 
 - Japanese: https://claude.ai/artifact/MM82RvEx3aEqh9AbpkYYGv
 - English: https://claude.ai/artifact/2D6dBnce1i1n1ySAkgGKGE
