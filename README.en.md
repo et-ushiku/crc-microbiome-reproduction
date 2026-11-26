@@ -39,8 +39,19 @@ reached in only one of the three predictors.
 
 The main findings reproduce across three predictors differing in both training data and algorithm
 family (MHCflurry 2.3, MixMHCpred 3.0 and BigMHC EL): the anchor-degradation odds ratio comes out as
-0.649 / 0.663 / 0.664, agreeing to two decimal places. They are still computational predictions with no mass-spectrometry or T-cell
-validation. The work is exploratory and has no clinical implication.
+0.649 / 0.663 / 0.664, agreeing to two decimal places.
+
+The main finding was then tested **without calling a predictor at all**. Counting anchor residue
+preferences directly in 483,014 eluted peptides that mass spectrometry showed were presented on HLA
+(MHCMotifAtlas, 135 alleles), C-terminal anchor degradation points the unfavourable way in 106 of 127
+alleles (sign test p = 3.75e-15, median log2 -0.669), in all four robustness conditions. At P2 the
+direction reverses (93 of 127 favourable, median +0.354), and that cancellation between the two
+anchors is why overall presentability shows no difference. MHCMotifAtlas comes from the same lab as
+MixMHCpred, so it is not independent of MixMHCpred; what it contains is measurement rather than
+prediction, and it is independent of MHCflurry and BigMHC.
+
+There is still no experimental evidence that T cells actually respond. The work is exploratory and
+has no clinical implication.
 
 - Japanese: https://claude.ai/artifact/MM82RvEx3aEqh9AbpkYYGv
 - English: https://claude.ai/artifact/2D6dBnce1i1n1ySAkgGKGE
