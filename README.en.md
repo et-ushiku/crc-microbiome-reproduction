@@ -50,6 +50,23 @@ anchors is why overall presentability shows no difference. MHCMotifAtlas comes f
 MixMHCpred, so it is not independent of MixMHCpred; what it contains is measurement rather than
 prediction, and it is independent of MHCflurry and BigMHC.
 
+The same report also solves for the target set of a cell-therapy product as a combination rather
+than a ranked list. Crossing the mutation profiles of the 528 TCGA tumours with Japanese HLA
+genotypes one patient at a time gives the fraction of patients reached by at least one of k targets.
+The conclusion is that **the line-up of targets does not need to change for a Japanese population**
+(re-optimising for A\*24:02 carriers recovers only +0.4 to +0.6 points) but **the level of reach
+does drop**. Because each patient carries six class I alleles, a broadly presented target is picked
+up by a carrier's other alleles whatever A\*24:02 does; the gap appears only when the panel includes
+**targets that few alleles present** (BRAF V600E is presented by 4 of 39 alleles).
+
+This holds after **adding linkage disequilibrium** using 932 Japanese A-B-C haplotypes from AFND
+(ceiling for all 40 targets 63.23% to 63.35%; the top ten targets identical, in the same order).
+Individual alleles do move — B\*52:01 shifts by +4.24 points — so the aggregate looks stable because
+the individual shifts cancel, not because linkage is irrelevant. As a design statement:
+**including BRAF V600E raises overall reach, but the gain accrues to patients who do not carry
+A\*24:02.** With strong binders only, requiring just two presenting alleles costs 0.33 points of
+reach and halves the disparity, from 15.6 to 8.1 points.
+
 There is still no experimental evidence that T cells actually respond. The work is exploratory and
 has no clinical implication.
 
