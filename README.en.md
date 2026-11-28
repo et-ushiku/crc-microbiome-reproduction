@@ -85,6 +85,39 @@ has no clinical implication.
 Both documents are currently private and will not open without access. The code for that analysis
 is not in this repository.
 
+A further separate analysis asks whether lifestyle and metabolic traits actually cause colorectal
+cancer, using **Mendelian randomization** (genetic variants as instrumental variables). Two-sample
+IVW on public GWAS gives 63 exposure-to-colorectal-cancer estimates, with GECCO/CORECT/CCFR as the
+outcome (73,673 cases / 86,854 controls, the release excluding the UK Biobank).
+
+The strongest findings are the adiposity measures: **odds ratio 1.13 (1.07-1.20) per 1 SD of BMI,
+p = 7.8e-06** (798 instruments) and **1.22 (1.12-1.33) per 1 SD of waist-to-hip ratio, p = 6.1e-06**
+(415 instruments). Both were re-derived independently from the exposure and outcome GWAS, matching
+down to the instrument counts, odds ratios and p-values (1.1340 / 7.798e-06 and 1.2173 / 6.147e-06
+at full precision).
+
+Two points found while re-checking have been added to that one-pager. First, **the IVW is the
+multiplicative random-effects variant**. Heterogeneity between the per-variant estimates is
+substantial (BMI: Q = 1631.7 on 906 degrees of freedom, I<sup>2</sup> = 44.5%; waist-to-hip ratio:
+I<sup>2</sup> = 54.3%), so standard errors are inflated by 1.3 to 1.5 times. Plain fixed-effect IVW
+would give p = 6.9e-10 for BMI, four orders of magnitude away, so anyone reproducing the work needs
+to be told which variant was used. Second, **instrument selection discards a tenth of the loci**:
+palindromic variants (A/T, C/G) are removed *after* distance-based pruning, so a locus whose lead
+variant is palindromic disappears entirely (BMI 926 to 798, waist-to-hip ratio 486 to 415).
+Reversing the order makes the p-values smaller, not larger (5.5e-06 and 4.0e-07, with odds ratios
+moving by less than 0.01), so this is lost power rather than bias, and the published estimates are
+conservative. Instrument strength is F = 45.2 / 40.3 at the median and 28.4 / 28.8 at the minimum,
+with none below 10.
+
+The price of avoiding the confounding of observational studies is that the assumption of no effect
+on colorectal cancer through paths other than the exposure cannot be fully verified. The exposures
+are also correlated with one another, so the multiple-testing correction is not exact.
+
+- Japanese: https://claude.ai/artifact/M7Az3Dsdh8bBWo8dCkJaDB
+- English: https://claude.ai/artifact/8BToDKMmFP7gbnvsNF6LZd
+
+This one is private too, and its code is not in this repository.
+
 ## Limitations
 
 - This reanalyses the same public data as the original papers, so it shows computational
