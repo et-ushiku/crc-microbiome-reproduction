@@ -39,12 +39,21 @@ reached in only one of the three predictors.
 
 The main findings reproduce across three predictors differing in both training data and algorithm
 family (MHCflurry 2.3, MixMHCpred 3.0 and BigMHC EL): the anchor-degradation odds ratio comes out as
-0.649 / 0.663 / 0.664, agreeing to two decimal places.
+0.649 / 0.663 / 0.664, agreeing to two decimal places. That Fisher test treats each mutation-by-allele
+pair as one observation, however, counting the same mutation 4.4 times on average, so **its p-values
+are smaller than the data support**. One observation per mutation gives p = 2.0e-07; an odds ratio
+within each allele plus a sign test gives 29 of 39 alleles below 1, p = 0.0017. Direction and effect
+size are unchanged.
 
 The main finding was then tested **without calling a predictor at all**. Counting anchor residue
 preferences directly in 483,014 eluted peptides that mass spectrometry showed were presented on HLA
 (MHCMotifAtlas, 135 alleles), C-terminal anchor degradation points the unfavourable way in 106 of 127
-alleles (sign test p = 3.75e-15, median log2 -0.669), in all four robustness conditions. At P2 the
+alleles (sign test p = 3.75e-15, median log2 -0.669), in all four robustness conditions. This tally is
+per allele, so the non-independence above does not apply to it. Decomposing the contributions, the
+residues colibactin **adds** (C, E, G, P, R, S, T, V) contribute negatively in **all 127 alleles**, and
+the residues it **removes** contribute positively in **all 127**. Without exception, then, the residues
+colibactin creates are unfavourable as an anchor for every allele, and whether a given allele comes out
+ahead turns only on whether the residues lost make up the difference. At P2 the
 direction reverses (93 of 127 favourable, median +0.354), and that cancellation between the two
 anchors is why overall presentability shows no difference. MHCMotifAtlas comes from the same lab as
 MixMHCpred, so it is not independent of MixMHCpred; what it contains is measurement rather than
