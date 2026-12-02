@@ -10,6 +10,18 @@ use. It has not been peer reviewed, and it must not be used for diagnosis or hea
 新しい発見や臨床利用を主張するものではなく、査読も受けていません。診断や健康上の判断には使用しないでください。
 日本語版の全文: [README.md](README.md)
 
+## The most useful thing in this repository
+
+**[`mr-pitfalls-japan.md`](mr-pitfalls-japan.md)** — three ways two-sample Mendelian randomization
+goes wrong on Japanese biobank data, each with a worked example on public data and a check a reader
+can run on their own analysis. It makes no new exposure-outcome claim; the content is the failure
+modes and the checks. They are: (1) the controls in a hospital-based biobank are patients with its
+other target diseases, (2) *ALDH2* needs an exclusion window far wider than the gene in East Asian
+samples, and (3) the order of instrument filtering and the choice of IVW variant silently change
+the answer.
+
+All three come from places where the author's own analysis was in fact wrong.
+
 ## Summary of results
 
 | Analysis | Result |
@@ -164,6 +176,12 @@ This one is private too, and its code is not in this repository.
 | `crc_adenoma.py` | Adenoma detection |
 | `crc_checks.py` | Stage analysis and confounding checks |
 | `crc_fobt.py` | FOBT combination recheck with thresholds fixed in advance |
+| `mr/crc_mr.py` | Mendelian randomization of European exposures on colorectal cancer (note, section 3) |
+| `mr/crc_mr_japan.py` | Japanese anthropometric, lipid and blood-pressure exposures with positive controls (note, section 1) |
+| `mr/crc_diabetes_aspirin_mr.py` | Glycaemic exposures and drug targets (note, section 1) |
+| `mr/crc_coffee_tea_japan.py` | Japanese dietary habits; the *ALDH2* window is a constant here (note, section 2) |
+| `mr/crc_drug_mr.py` | Drug-target Mendelian randomization |
+| `mr/crc_smoke_japan.py` | Japanese smoking and sleep exposures |
 
 Code comments and output labels are in Japanese.
 

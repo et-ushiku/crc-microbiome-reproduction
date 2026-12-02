@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Gut microbiome detection of colorectal cancer: a reproduction study, with a note on pitfalls in two-sample Mendelian randomization with Japanese biobank data"
+message: "If you use this work, please cite it as below, and cite the original studies whose data it reanalyses."
+type: software
+authors:
+  # TODO before release: replace with the author's chosen attribution.
+  # The repository's LICENSE already uses "et-ushiku"; a real name or an ORCID
+  # can go here instead. Leave `email` out unless the author wants it public.
+  - name: "et-ushiku"
+    alias: "et-ushiku"
+license: MIT
+repository-code: "https://github.com/et-ushiku/crc-microbiome-reproduction"
+abstract: >-
+  An independent computational reproduction of published results on detecting
+  colorectal cancer from faecal metagenomes, together with a note recording
+  three failure modes in two-sample Mendelian randomization on East Asian
+  summary statistics: control composition in a hospital-based biobank,
+  the exclusion window needed around ALDH2, and the effect of instrument
+  filtering order and of the choice of IVW variant. No new data; no clinical
+  implication; not peer reviewed.
+keywords:
+  - Mendelian randomization
+  - colorectal cancer
+  - reproducibility
+  - BioBank Japan
+  - ALDH2
+  - gut microbiome
