@@ -49,7 +49,19 @@ The main finding was then tested **without calling a predictor at all**. Countin
 preferences directly in 483,014 eluted peptides that mass spectrometry showed were presented on HLA
 (MHCMotifAtlas, 135 alleles), C-terminal anchor degradation points the unfavourable way in 106 of 127
 alleles (sign test p = 3.75e-15, median log2 -0.669), in all four robustness conditions. This tally is
-per allele, so the non-independence above does not apply to it. Decomposing the contributions, the
+per allele, so it does not count the same mutation repeatedly; the 127 alleles are not
+independent of each other, though, since all of them are computed from the same composition
+difference, so sampling error was measured by bootstrapping the mutations instead.
+
+This predictor-free tally **points the same way when the mutation side is replaced by three other
+cohorts** (104 of 127 alleles in SYSUCC, 1,005 Chinese patients; 117 of 127 in DFCI, 619 US
+patients; 99 of 127 in CAS Shanghai, 142 Chinese patients). Bootstrapping the mutations puts the
+95% interval for the median S entirely below zero in all four cohorts (TCGA -0.82 to -0.51, SYSUCC
+-0.71 to -0.40, DFCI -1.13 to -0.44, CAS -0.80 to -0.19). **Ninety-nine of the 127 alleles point
+the unfavourable way in all four cohorts** and ten point the favourable way in all four. The
+residues colibactin adds (T, V, S, G) and removes (Y, I, Q, L, N, K) are the same across the four
+cohorts as well (rank correlation of the composition differences +0.61 to +0.98). The unit that can
+be counted independently is the cohort rather than the allele, and all four agree. Decomposing the contributions, the
 residues colibactin **adds** (C, E, G, P, R, S, T, V) contribute negatively in **all 127 alleles**, and
 the residues it **removes** contribute positively in **all 127**. Without exception, then, the residues
 colibactin creates are unfavourable as an anchor for every allele, and whether a given allele comes out
