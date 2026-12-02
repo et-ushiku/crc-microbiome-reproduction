@@ -1,6 +1,7 @@
 # Pitfalls in two-sample Mendelian randomization with Japanese biobank data
 
-*[Author name and contact — to be filled in by the author. Independent researcher, no institutional affiliation.]*
+et-ushiku — independent researcher, no institutional affiliation.
+Correspondence through this repository's issue tracker.
 
 ## Summary
 
@@ -147,7 +148,8 @@ Several of the numbers in this note exist because an earlier version of the auth
 
 ## Data, code and reproducibility
 
-*[Repository URL and DOI to be inserted before release.]*
+Repository: https://github.com/et-ushiku/crc-microbiome-reproduction
+DOI: *[to be inserted once the Zenodo record is minted.]*
 
 The analysis is plain Python 3 with NumPy, pandas and SciPy; no R and no MR package. Summary statistics are not redistributed — each source is downloaded from the GWAS Catalog, JENGER or the Pan-UK Biobank release by the scripts themselves, under the licence of that source. The GECCO colorectal cancer statistics (GCST90255676) require the data provider's academic-use terms to be accepted.
 

@@ -3,11 +3,9 @@ title: "Gut microbiome detection of colorectal cancer: a reproduction study, wit
 message: "If you use this work, please cite it as below, and cite the original studies whose data it reanalyses."
 type: software
 authors:
-  # TODO before release: replace with the author's chosen attribution.
-  # The repository's LICENSE already uses "et-ushiku"; a real name or an ORCID
-  # can go here instead. Leave `email` out unless the author wants it public.
   - name: "et-ushiku"
     alias: "et-ushiku"
+    affiliation: "Independent researcher"
 license: MIT
 repository-code: "https://github.com/et-ushiku/crc-microbiome-reproduction"
 abstract: >-
