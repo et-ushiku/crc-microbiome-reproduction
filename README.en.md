@@ -61,7 +61,17 @@ patients; 99 of 127 in CAS Shanghai, 142 Chinese patients). Bootstrapping the mu
 the unfavourable way in all four cohorts** and ten point the favourable way in all four. The
 residues colibactin adds (T, V, S, G) and removes (Y, I, Q, L, N, K) are the same across the four
 cohorts as well (rank correlation of the composition differences +0.61 to +0.98). The unit that can
-be counted independently is the cohort rather than the allele, and all four agree. Decomposing the contributions, the
+be counted independently is the cohort rather than the allele, and all four agree.
+
+The degradation is **not specific to colibactin**, however. Re-running the same test with the
+other signatures in those mutation tables, the clock-like SBS5 points the same way in all four
+cohorts (-0.40 to -0.46). SBS88 is the most negative signature in every cohort (-0.50, -0.54,
+-1.01, -0.72), but its interval overlaps SBS5's in TCGA and SYSUCC - the two best-powered
+comparisons - and separates clearly only in DFCI. Most of the anchor degradation therefore also
+occurs in the age-related background mutagenesis every tumour carries. The direction is still
+signature-dependent, since SBS1 (age-related CpG deamination) runs the opposite way in all four
+cohorts (+0.50 to +0.70), so this is not a general consequence of mutating a protein - but
+**"immune evasion peculiar to colibactin" is not supported by these data**. Decomposing the contributions, the
 residues colibactin **adds** (C, E, G, P, R, S, T, V) contribute negatively in **all 127 alleles**, and
 the residues it **removes** contribute positively in **all 127**. Without exception, then, the residues
 colibactin creates are unfavourable as an anchor for every allele, and whether a given allele comes out
