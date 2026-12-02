@@ -1,5 +1,7 @@
 # Gut microbiome detection of colorectal cancer: a reproduction study
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24760625.svg)](https://doi.org/10.5281/zenodo.24760625)
+
 Independent reanalysis of public fecal metagenomic data, checking published results on detecting
 colorectal cancer (CRC) from the gut microbiome.
 
